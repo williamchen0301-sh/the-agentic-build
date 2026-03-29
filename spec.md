@@ -22,7 +22,7 @@ A command-line Python quiz application with a local login system. The app reads 
     * Appropriate error messages ("Username does not exist" or "Incorrect password") are displayed for invalid attempts.
 
 ## 3. Question Bank Format
-Questions are stored in a human-readable `questions.json` file for easy modification. The schema includes the following fields: `question`, `type` (multiple_choice, single_choice, true_false, short_answer), `options` (if applicable), `answer`, `category`, and `timed` (integer representing seconds allowed).
+Questions are stored in a human-readable `questions.json` file for easy modification. The schema includes the following fields: `question`, `type` (multiple_choice, multiple_response, true_false, short_answer), `options` (if applicable), `answer`, `category`, and `timed` (integer representing seconds allowed).
 
 ## 4. Main App & Quiz Flow
 * **Dashboard:** After login, users choose to either "Take a Quiz" or "View Past Records".

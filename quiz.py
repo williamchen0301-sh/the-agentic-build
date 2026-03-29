@@ -77,14 +77,28 @@ class Quiz:
 
     def _check_answer(self, q, answer):
         if q['type'] == 'multiple_choice':
-            return answer.strip().upper() == q['answer']
-        elif q['type'] == 'single_choice':
-            try:
-                idx = int(answer) if answer.isdigit() else ord(answer.upper())-65
-                return idx == q['answer']
-            except Exception:
-                print("Invalid input, please try again")
-                return False
+            # Accept both letter (A, B, C, D) or option text
+            ans = answer.strip()
+            options = q.get('options', [])
+            correct = q['answer']
+            if ans.upper() in [chr(65+i) for i in range(len(options))]:
+                idx = ord(ans.upper()) - 65
+                return options[idx] == correct
+            return ans == correct
+        elif q['type'] == 'multiple_response':
+            # User can enter comma-separated letters or option texts (case-insensitive)
+            ans = answer.strip()
+            options = q.get('options', [])
+            # Lowercase all correct answers for comparison
+            correct = set(opt.lower() for opt in q['answer'])
+            # Try to parse as letters (A,B,C,...)
+            parts = [a.strip() for a in ans.split(',') if a.strip()]
+            selected = set()
+            if all((p.upper() in [chr(65+i) for i in range(len(options))]) for p in parts):
+                selected = set(options[ord(p.upper())-65].lower() for p in parts)
+            else:
+                selected = set(p.lower() for p in parts)
+            return selected == correct
         elif q['type'] == 'true_false':
             return str(q['answer']).lower() == answer.strip().lower()
         elif q['type'] == 'short_answer':

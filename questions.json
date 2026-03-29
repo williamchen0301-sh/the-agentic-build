@@ -1,39 +1,62 @@
 [
   {
-    "question": "What is the capital of France?",
+    "question": "Which of these are built-in Python data types? (Select all that apply)",
+    "type": "multiple_response",
+    "options": ["List", "Array", "Dictionary", "Tuple"],
+    "answer": ["List", "Dictionary", "Tuple"],
+    "category": "Python Basics",
+    "timed": 25
+  },
+  {
+    "question": "What is the correct way to start a function definition in Python?",
     "type": "multiple_choice",
-    "options": ["A) Paris", "B) London", "C) Berlin", "D) Madrid"],
-    "answer": "A",
-    "category": "Geography",
+    "options": ["func my_func():", "def my_func():", "define my_func():", "function my_func():"],
+    "answer": "def my_func():",
+    "category": "Functions",
     "timed": 15
   },
   {
-    "question": "The chemical symbol for water is H2O.",
+    "question": "Python is an interpreted language.",
     "type": "true_false",
-    "answer": true,
-    "category": "Science",
+    "answer": "true",
+    "category": "General Knowledge",
     "timed": 10
   },
   {
-    "question": "Who wrote 'Romeo and Juliet'?",
+    "question": "What keyword is used to skip the rest of the current loop iteration?",
     "type": "short_answer",
-    "answer": "William Shakespeare",
-    "category": "Literature",
+    "answer": "continue",
+    "category": "Control Flow",
+    "timed": 15
+  },
+  {
+    "question": "Which of the following are mutable? (Select all that apply)",
+    "type": "multiple_response",
+    "options": ["String", "List", "Dictionary", "Integer"],
+    "answer": ["List", "Dictionary"],
+    "category": "Data Structures",
     "timed": 20
   },
   {
-    "question": "Which planet is known as the Red Planet?",
-    "type": "single_choice",
-    "options": ["Earth", "Mars", "Jupiter", "Venus"],
-    "answer": 2,
-    "category": "Science",
-    "timed": 12
+    "question": "Which of these methods adds an element to the end of a list?",
+    "type": "multiple_choice",
+    "options": ["add()", "insert()", "append()", "extend()"],
+    "answer": "append()",
+    "category": "Lists",
+    "timed": 15
   },
   {
-    "question": "What is 5 + 7?",
+    "question": "A tuple can be changed after it is created.",
+    "type": "true_false",
+    "answer": "false",
+    "category": "Data Structures",
+    "timed": 10
+  },
+  {
+    "question": "What is the name of the function used to get user input in Python 3?",
     "type": "short_answer",
-    "answer": "12",
-    "category": "Math",
-    "timed": 8
+    "answer": "input",
+    "category": "Python Basics",
+    "timed": 12
   }
 ]
